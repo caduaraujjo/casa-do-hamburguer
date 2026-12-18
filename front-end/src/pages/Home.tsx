@@ -1,7 +1,7 @@
 const Home = () => {
   return (
     <div className="w-full px-3 text-white md:w-[737px] md:px-0">
-      <div className="flex gap-2 py-4">
+      <div className="my-1 flex gap-2 md:my-3">
         <div className="md:text-md flex h-7 w-24 cursor-pointer items-center justify-center rounded-md border-1 border-[#F2DAAC] bg-[#F2DAAC] text-sm font-bold text-[#161410] md:h-9 md:w-32">
           Hamburguer
         </div>
