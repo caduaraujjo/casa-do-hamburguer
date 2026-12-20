@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Product from "../components/Product";
 
 const Home = () => {
   const [category, setCategory] = useState("Hamburguer");
@@ -24,7 +25,7 @@ const Home = () => {
   };
 
   return (
-    <div className="w-full px-3 text-white md:w-[737px] md:px-0">
+    <div className="mx-auto w-full px-3 text-white md:w-[737px] md:px-0">
       <div className="my-1 flex gap-2 md:my-3">
         <div
           className={getCategoryClass("Hamburguer")}
@@ -44,6 +45,15 @@ const Home = () => {
         >
           Porções
         </div>
+      </div>
+
+      <p className="mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
+
+      <div className="flex flex-col gap-1 md:gap-3">
+        <Product />
+        <Product />
+        <Product />
+        <Product />
       </div>
     </div>
   );
