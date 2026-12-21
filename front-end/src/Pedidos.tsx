@@ -1,5 +1,6 @@
 import { Calendar, User, Watch } from "lucide-react";
 import { useState } from "react";
+import CardPedido from "./components/CardPedido";
 
 const Pedidos = () => {
   const [category, setCategory] = useState("Pendente");
@@ -46,45 +47,14 @@ const Pedidos = () => {
       </div>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-md bg-[#F2DAAC] p-2 text-[#32343E]">
-          <div className="flex justify-between">
-            <p>#1</p>
-            <select name="" id="" className="font-bold">
-              <option value="" defaultChecked disabled>
-                Pendente
-              </option>
-              <option value="">Retirado</option>
-              <option value="">Cancelado</option>
-            </select>
-          </div>
-
-          <div className="mt-2 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
-              <User size={16} />
-              <p className="text-xs">Carlos Eduardo</p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <Calendar size={16} />
-              <p className="text-xs">18/12/2027</p>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="flex items-center gap-2">
-                <Watch size={16} />
-                <p className="text-xs">23:30</p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Watch size={16} />
-                <p className="text-xs">23:30</p>
-              </div>
-            </div>
-
-            <div className="mt-1 h-[2px] w-full bg-[#32343E]"></div>
-
-            <p className="text-right text-lg font-bold">R$124,78</p>
-          </div>
-        </div>
+        <CardPedido
+          id={2}
+          name="Carlos Eduardo"
+          date="18/11/2027"
+          orderTime="18:20"
+          deliveredTime="19:00"
+          total={124.75}
+        />
       </div>
     </div>
   );
