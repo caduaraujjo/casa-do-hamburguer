@@ -1,6 +1,7 @@
 import express, { Router, type Request, type Response } from "express";
-import { auth, login, logout, register } from "./controller/userController.js";
+import { auth, login, logout, register } from "./controller/UserController.js";
 import { authMiddlawere } from "./middlewares/authMiddlawere.js";
+import { getProducts } from "./controller/ProductController.js";
 
 export const router = Router();
 
@@ -9,3 +10,6 @@ router.post("/login", login);
 router.post("/register", register);
 router.get("/me", authMiddlawere, auth);
 router.post("/logout", authMiddlawere, logout);
+
+// Rota de Produto
+router.get("/get-product", getProducts);
