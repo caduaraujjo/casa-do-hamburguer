@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Product from "../components/Product";
+import type { ProductType } from "../types/Product";
 
 const Home = () => {
   const [category, setCategory] = useState("Hamburguer");
+  const [products, setProducts] = useState<ProductType[]>([]);
 
   const handleCategory = (newCategory: string) => {
     setCategory(newCategory);
@@ -20,6 +22,22 @@ const Home = () => {
       return elementoNaoSelecionado;
     }
   };
+
+  const getProduct = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/get-products");
+
+      const data = await response.json();
+      setProducts(data);
+    } catch (error) {
+      console.log(error);
+      return;
+    }
+  };
+
+  useEffect(() => {
+    getProduct();
+  }, []);
 
   return (
     <div className="mx-auto w-full px-3 text-white md:w-[737px] md:px-0">
@@ -47,10 +65,16 @@ const Home = () => {
       <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
 
       <div className="flex flex-col gap-2 md:gap-3">
-        <Product />
-        <Product />
-        <Product />
-        <Product />
+        {products.map((product) => (
+          <Product
+            id={product.id}
+            name={product.name}
+            description={product.description}
+            img={product.img}
+            price={product.price}
+            key={product.id}
+          />
+        ))}
       </div>
     </div>
   );

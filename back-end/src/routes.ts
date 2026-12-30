@@ -12,4 +12,4 @@ router.get("/me", authMiddlawere, auth);
 router.post("/logout", authMiddlawere, logout);
 
 // Rota de Produto
-router.get("/get-product", getProducts);
+router.get("/get-products", getProducts);
