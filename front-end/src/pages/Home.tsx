@@ -72,6 +72,7 @@ const Home = () => {
             description={product.description}
             img={product.img}
             price={product.price}
+            category={product.category}
             key={product.id}
           />
         ))}
