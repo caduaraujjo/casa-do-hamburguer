@@ -19,7 +19,7 @@ const Product = ({
         />
         <div className="flex w-full flex-col">
           <p className="text-sm font-bold uppercase md:text-lg">
-            {name} ({category})
+            {name}
           </p>
           <p className="md:text-md flex-1 text-xs text-[#848484]">
             {description}

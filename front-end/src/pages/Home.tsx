@@ -35,6 +35,10 @@ const Home = () => {
     }
   };
 
+  const filteredProduct = products.filter((product) => {
+    return product.category === category;
+  });
+
   useEffect(() => {
     getProduct();
   }, []);
@@ -49,23 +53,23 @@ const Home = () => {
           Hamburguer
         </div>
         <div
-          className={getCategoryClass("Bebidas")}
-          onClick={() => handleCategory("Bebidas")}
+          className={getCategoryClass("Bebida")}
+          onClick={() => handleCategory("Bebida")}
         >
-          Bebidas
+          Bebida
         </div>
         <div
-          className={getCategoryClass("Porções")}
-          onClick={() => handleCategory("Porções")}
+          className={getCategoryClass("Porção")}
+          onClick={() => handleCategory("Porção")}
         >
-          Porções
+          Porção
         </div>
       </div>
 
       <p className="mt-2 mb-2 font-bold text-[#F2DAAC] uppercase">{category}</p>
 
       <div className="flex flex-col gap-2 md:gap-3">
-        {products.map((product) => (
+        {filteredProduct.map((product) => (
           <Product
             id={product.id}
             name={product.name}
@@ -76,6 +80,7 @@ const Home = () => {
             key={product.id}
           />
         ))}
+        {filteredProduct.length === 0 && <p>Não há produtos desta categoria</p>}
       </div>
     </div>
   );
